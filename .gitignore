@@ -1,0 +1,23 @@
+# Secrets
+.env
+
+# Runtime state
+processed_articles.json
+persona_history.json
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Reference material, not for distribution
+reference_only/

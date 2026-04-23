@@ -1,0 +1,8 @@
+anthropic
+google-genai
+feedparser
+PyJWT
+python-dotenv
+Pillow
+markdown
+beautifulsoup4
