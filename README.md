@@ -87,6 +87,27 @@ Most tunables live in `config.py`:
 
 Article age cutoff lives in `feed.py` (`MAX_ARTICLE_AGE_DAYS`).
 
+## Repurposing (different domain, different personas, different theme)
+
+The pipeline is generic enough to rebrand. A rough map of what to touch:
+
+**Different Ghost site:** just change `GHOST_API_URL` in `.env`. No code changes.
+
+**Different persona names / count:**
+
+1. `config.py` - rename the keys in the `PERSONAS` dict. Update the `role`, `tone`, `instruction`, and `author_id` env var name for each. Add or remove persona blocks to change the count. The `pick_persona` rotation works on whatever keys exist in the dict.
+2. `.env.example` and `.env` - rename the author ID vars to match whatever you put in `config.py`.
+3. Nothing else in the codebase hardcodes persona names; the rest just passes the selected name as a variable.
+
+**Different theme:**
+
+1. `config.py` - rewrite `GLOSSARY` with your own metaphor mapping.
+2. `writer.py` - the system prompts in `generate_blog_post`, `pick_article`, and `generate_image_prompt` hardcode "sheep-themed" and "EwePhoria Threat Analytics". Swap these for your brand and theme.
+3. `ghost_client.py` - `create_post` tags every post with `"Cybersecurity"` and the persona name, and sets an excerpt of `"A report by {persona_name}"`. Adjust as you like.
+4. `notifications.py` - error email subject prefix is `[EwePhoria Bot]`.
+
+**Different news source mix:** edit `RSS_FEEDS` and `SKIP_KEYWORDS` in `config.py`. The backfill script is specifically wired to The Hacker News sitemap; if you want to backfill from a different source you'd need to adapt `fetch_sitemap_index` / `scrape_article` in `backfill.py`.
+
 ## Files
 
 ```
